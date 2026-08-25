@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TokBoost Pro | منصة التفاعل الذاتي</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
 
-  <!-- Navbar -->
+  <!-- Header -->
   <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
     <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
       <div class="flex items-center gap-3">
@@ -20,12 +21,9 @@
       </div>
       
       <div class="flex items-center gap-3">
-        <button onclick="claimDailyBonus()" id="btn-bonus" class="bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
-          <i class="fa-solid fa-gift text-amber-400"></i> الهدية اليومية
-        </button>
         <div class="bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-2">
           <i class="fa-solid fa-coins text-yellow-400"></i>
-          <span id="user-points" class="text-cyan-400">50</span>
+          <span id="user-points" class="text-cyan-400">0</span>
         </div>
       </div>
     </div>
@@ -33,53 +31,25 @@
 
   <!-- Main Container -->
   <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full space-y-8">
-    
-    <!-- Hero Stats Banner -->
-    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-800 rounded-2xl p-6 text-center shadow-2xl relative overflow-hidden">
-      <div class="relative z-10">
-        <h1 class="text-2xl md:text-4xl font-black mb-2">ضخ تفاعل حسابك <span class="bg-gradient-to-r from-cyan-400 to-pink-500 bg-clip-text text-transparent">مجاناً 100%</span></h1>
-        <p class="text-slate-400 text-xs md:text-sm max-w-lg mx-auto mb-6">اجمع النقاط من خلال تنفيذ المهام واستبدلها بلايكات ومتابعات حقيقية لفيديوهاتك.</p>
-        
-        <!-- Quick Stats -->
-        <div class="grid grid-cols-3 gap-2 max-w-md mx-auto bg-slate-950/50 p-3 rounded-xl border border-slate-800/80 text-xs">
-          <div><p class="text-slate-500">المستخدمين</p><p class="font-bold text-cyan-400">1,240+</p></div>
-          <div><p class="text-slate-500">المهام المنجزة</p><p class="font-bold text-pink-400">18,900+</p></div>
-          <div><p class="text-slate-500">الحالة</p><p class="font-bold text-emerald-400">نشط الآن</p></div>
-        </div>
-      </div>
+    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-800 rounded-2xl p-6 text-center shadow-2xl">
+      <h1 class="text-2xl md:text-4xl font-black mb-2">منصة تبادل تفاعل التيك توك <span class="text-cyan-400">الحقيقية</span></h1>
+      <p class="text-slate-400 text-xs md:text-sm max-w-lg mx-auto">اجمع النقاط عبر تنفيذ المهام واستبدلها بلايكات حقيقية لفيديوهاتك!</p>
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="grid grid-cols-3 bg-slate-900 p-1.5 rounded-2xl border border-slate-800 text-xs md:text-sm font-bold text-center">
+    <div class="grid grid-cols-2 bg-slate-900 p-1.5 rounded-2xl border border-slate-800 text-xs md:text-sm font-bold text-center max-w-md mx-auto">
       <button onclick="switchTab('earn')" id="tab-earn" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 shadow transition">
-        <i class="fa-solid fa-bolt ml-1"></i> المهام
+        <i class="fa-solid fa-bolt ml-1"></i> المهام المتاحة
       </button>
       <button onclick="switchTab('add')" id="tab-add" class="py-2.5 rounded-xl text-slate-400 hover:text-white transition">
-        <i class="fa-solid fa-plus-circle ml-1"></i> طلب تفاعل
-      </button>
-      <button onclick="switchTab('ref')" id="tab-ref" class="py-2.5 rounded-xl text-slate-400 hover:text-white transition">
-        <i class="fa-solid fa-users ml-1"></i> دعوة أصدقاء
+        <i class="fa-solid fa-plus-circle ml-1"></i> إضافة طلب تفاعل
       </button>
     </div>
 
     <!-- TAB 1: Tasks -->
     <section id="section-earn" class="space-y-3">
       <div id="tasks-list" class="space-y-3">
-        <!-- Task Item -->
-        <div class="bg-slate-900/60 border border-slate-800 hover:border-slate-700 p-4 rounded-2xl flex items-center justify-between transition">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-500">
-              <i class="fa-solid fa-heart text-lg"></i>
-            </div>
-            <div>
-              <p class="font-bold text-sm">لايك فيديو تيك توك</p>
-              <p class="text-xs text-slate-400">المكافأة: <span class="text-amber-400 font-bold">+10 نقاط</span></p>
-            </div>
-          </div>
-          <button onclick="startTask(this, 10)" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs transition">
-            تنفيذ المهمة
-          </button>
-        </div>
+        <p class="text-center text-slate-500 py-6 text-xs">جاري تحميل المهام...</p>
       </div>
     </section>
 
@@ -88,96 +58,127 @@
       <h3 class="text-lg font-bold mb-4">إنشاء طلب جديد</h3>
       <form onsubmit="createOrder(event)" class="space-y-4 text-xs md:text-sm">
         <div>
-          <label class="block mb-1.5 font-semibold text-slate-300">نوع الخدمة:</label>
-          <select id="service-type" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 focus:border-cyan-500 outline-none">
-            <option value="5">إعجابات (5 نقاط / لايك)</option>
-            <option value="8">متابعين (8 نقاط / متابع)</option>
-            <option value="3">إعجاب تعليق (3 نقاط / لايك)</option>
-          </select>
+          <label class="block mb-1.5 font-semibold text-slate-300">رابط الفيديو:</label>
+          <input type="url" id="tiktok-url" required placeholder="https://vt.tiktok.com/..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 focus:border-cyan-500 outline-none">
         </div>
         <div>
-          <label class="block mb-1.5 font-semibold text-slate-300">رابط الحساب / الفيديو:</label>
-          <input type="url" required placeholder="https://..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 focus:border-cyan-500 outline-none">
-        </div>
-        <div>
-          <label class="block mb-1.5 font-semibold text-slate-300">العدد المطلوب:</label>
-          <input type="number" id="order-qty" min="5" value="10" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 focus:border-cyan-500 outline-none">
+          <label class="block mb-1.5 font-semibold text-slate-300">العدد المطلوب (تكلفة اللايك = 5 نقاط):</label>
+          <input type="number" id="order-qty" min="1" value="5" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 focus:border-cyan-500 outline-none">
         </div>
         <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-pink-500 text-slate-950 font-extrabold py-3 rounded-xl transition hover:opacity-90">
-          تأكيد الخصم والإضافة
+          تأكيد وإضافة الطلب
         </button>
       </form>
     </section>
-
-    <!-- TAB 3: Invite Friends -->
-    <section id="section-ref" class="hidden bg-slate-900/60 border border-slate-800 p-6 rounded-2xl max-w-lg mx-auto text-center space-y-4">
-      <div class="w-14 h-14 bg-cyan-500/10 text-cyan-400 rounded-full flex items-center justify-center mx-auto text-2xl">
-        <i class="fa-solid fa-user-plus"></i>
-      </div>
-      <h3 class="text-lg font-bold">إحالة الأصدقاء وكسب النقاط</h3>
-      <p class="text-xs text-slate-400">شارك رابط الإحالة الخاص بك مع أصدقائك واكسب <span class="text-amber-400 font-bold">50 نقطة</span> مجانية لكل شخص يسجل بالمنصة!</p>
-      <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 p-2 rounded-xl">
-        <input type="text" readonly value="https://tokboost.app/?ref=user123" class="bg-transparent border-none text-xs w-full text-slate-400 outline-none px-2">
-        <button onclick="alert('تم نسخ رابط الإحالة!')" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-1.5 rounded-lg font-bold">نسخ</button>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-900 text-center py-4 text-xs text-slate-600">
-    TokBoost Platform © 2026
-  </footer>
-
   <script>
-    let points = 50;
+    // ⚠️ استبدل المفاتيح هنا ⚠️
+    const SUPABASE_URL = 'https://aszyimurixbzdzrxtybz.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFzenlpbXVyaXhiemR6cnh0eWJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc2NjU0NzAsImV4cCI6MjEwMzI0MTQ3MH0.W2BbOpjIY7TLR3mfRAtST1g_fo_SGhNCGf925grAGmQ';
+    
+    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    function switchTab(tab) {
-      ['earn', 'add', 'ref'].forEach(t => {
-        document.getElementById(`section-${t}`).classList.add('hidden');
-        document.getElementById(`tab-${t}`).className = "py-2.5 rounded-xl text-slate-400 hover:text-white transition";
-      });
-      document.getElementById(`section-${tab}`).classList.remove('hidden');
-      document.getElementById(`tab-${tab}`).className = "py-2.5 rounded-xl bg-cyan-500 text-slate-950 shadow transition";
+    let currentUserId = null;
+    let userPoints = 0;
+
+    async function initUser() {
+      let savedId = localStorage.getItem('tokboost_uid');
+      if (!savedId) {
+        const { data } = await _supabase.from('users').insert([{ points: 50 }]).select().single();
+        if (data) {
+          localStorage.setItem('tokboost_uid', data.id);
+          currentUserId = data.id;
+          userPoints = data.points;
+        }
+      } else {
+        currentUserId = savedId;
+        const { data } = await _supabase.from('users').select('points').eq('id', currentUserId).single();
+        if (data) userPoints = data.points;
+      }
+      document.getElementById('user-points').innerText = userPoints;
+      loadTasks();
     }
 
-    function claimDailyBonus() {
-      points += 20;
-      document.getElementById('user-points').innerText = points;
-      const btn = document.getElementById('btn-bonus');
-      btn.disabled = true;
-      btn.innerText = "تم أخذ الهدية ✓";
-      btn.className = "bg-slate-800 text-slate-500 px-3 py-1.5 rounded-xl text-xs font-bold cursor-not-allowed";
-    }
-
-    function startTask(btn, reward) {
-      window.open('https://www.tiktok.com', '_blank');
-      btn.innerText = "انتظر 5 ثواني...";
-      btn.disabled = true;
+    async function loadTasks() {
+      const { data: tasks } = await _supabase.from('tasks').select('*').order('created_at', { ascending: false });
+      const container = document.getElementById('tasks-list');
       
-      setTimeout(() => {
-        points += reward;
-        document.getElementById('user-points').innerText = points;
-        btn.innerText = "تم الكسب ✓";
-        btn.className = "bg-slate-800 text-slate-500 font-bold px-4 py-2 rounded-xl text-xs cursor-not-allowed";
-      }, 5000);
-    }
-
-    function createOrder(e) {
-      e.preventDefault();
-      const rate = parseInt(document.getElementById('service-type').value);
-      const qty = parseInt(document.getElementById('order-qty').value);
-      const total = rate * qty;
-
-      if (points < total) {
-        alert(`عفواً، رصيدك غير كافي. تحتاج ${total} نقطة.`);
+      if (!tasks || tasks.length === 0) {
+        container.innerHTML = `<p class="text-center text-slate-500 py-6 text-xs">لا توجد مهام حالياً، كن أول من يضيف رابطاً!</p>`;
         return;
       }
-      points -= total;
-      document.getElementById('user-points').innerText = points;
-      alert("تم إضافة طلبك بنجاح وسيبدأ التنفيذ قريباً!");
+
+      container.innerHTML = tasks.map(t => `
+        <div class="bg-slate-900/60 border border-slate-800 p-4 rounded-2xl flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center">
+              <i class="fa-brands fa-tiktok"></i>
+            </div>
+            <div>
+              <p class="font-bold text-sm">مهمة تفاعل تيك توك</p>
+              <p class="text-xs text-slate-400">المكافأة: <span class="text-amber-400 font-bold">+${t.reward_points} نقاط</span></p>
+            </div>
+          </div>
+          <button onclick="executeTask('${t.id}', '${t.tiktok_url}', ${t.reward_points}, this)" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs">
+            تنفيذ + كسب
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function executeTask(taskId, url, reward, btn) {
+      window.open(url, '_blank');
+      btn.innerText = "انتظر...";
+      btn.disabled = true;
+
+      setTimeout(async () => {
+        userPoints += reward;
+        await _supabase.from('users').update({ points: userPoints }).eq('id', currentUserId);
+        await _supabase.rpc('increment_task', { task_id: taskId });
+        document.getElementById('user-points').innerText = userPoints;
+        btn.innerText = "تم الكسب ✓";
+        btn.className = "bg-slate-800 text-slate-500 text-xs px-3 py-2 rounded-xl cursor-not-allowed";
+      }, 4000);
+    }
+
+    async function createOrder(e) {
+      e.preventDefault();
+      const qty = parseInt(document.getElementById('order-qty').value);
+      const url = document.getElementById('tiktok-url').value;
+      const totalCost = qty * 5;
+
+      if (userPoints < totalCost) {
+        alert(`نقاطك غير كافية! تحتاك ${totalCost} نقطة.`);
+        return;
+      }
+
+      userPoints -= totalCost;
+      await _supabase.from('users').update({ points: userPoints }).eq('id', currentUserId);
+      await _supabase.from('tasks').insert([{ tiktok_url: url, reward_points: 5, required_qty: qty }]);
+
+      document.getElementById('user-points').innerText = userPoints;
+      alert("تمت إضافة رابطك بنجاح وسيزوره الزوار الآن!");
+      document.getElementById('tiktok-url').value = '';
+      loadTasks();
       switchTab('earn');
     }
+
+    function switchTab(tab) {
+      if (tab === 'earn') {
+        document.getElementById('section-earn').classList.remove('hidden');
+        document.getElementById('section-add').classList.add('hidden');
+        document.getElementById('tab-earn').className = "py-2.5 rounded-xl bg-cyan-500 text-slate-950 shadow transition";
+        document.getElementById('tab-add').className = "py-2.5 rounded-xl text-slate-400 hover:text-white transition";
+      } else {
+        document.getElementById('section-add').classList.remove('hidden');
+        document.getElementById('section-earn').classList.add('hidden');
+        document.getElementById('tab-add').className = "py-2.5 rounded-xl bg-cyan-500 text-slate-950 shadow transition";
+        document.getElementById('tab-earn').className = "py-2.5 rounded-xl text-slate-400 hover:text-white transition";
+      }
+    }
+
+    window.onload = initUser;
   </script>
 </body>
 </html>
